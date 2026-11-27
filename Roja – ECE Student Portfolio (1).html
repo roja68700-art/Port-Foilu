@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roja – ECE Student Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--board:#0c2b2b;--board2:#123d3a;--trace:#3fd0b0;--amber:#f2b01e;--bg:#f2f6f4;--card:#fff;--ink:#12242b;--mute:#4d6168;--line:#d5e0dc;--accent:#0e6b5c;--r:18px;
+--head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Figtree','Segoe UI',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a1b;--card:#102426;--ink:#e6f0ee;--mute:#9bb2ae;--line:#1f3a3a;--accent:#3fd0b0}}
+:root[data-theme="dark"]{--bg:#0a1a1b;--card:#102426;--ink:#e6f0ee;--mute:#9bb2ae;--line:#1f3a3a;--accent:#3fd0b0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:1rem 0 4rem}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:2rem}
+header{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--board) 88%,transparent);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);color:#e6f0ee}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.35rem var(--head);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo b{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.links{display:flex;gap:1.6rem;list-style:none;padding:0}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85;transition:opacity .2s,color .2s}
+.links a:hover{opacity:1;color:var(--trace)}
+.tools{display:flex;gap:.4rem}
+.btn-i{background:none;border:1px solid #ffffff30;color:inherit;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.btn-i:hover{border-color:var(--trace);color:var(--trace)}
+#menu{display:none}
+@media(max-width:760px){#menu{display:grid}
+.links{position:absolute;top:calc(60px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;gap:0;background:var(--board);padding:.5rem 1.25rem 1rem;display:none}
+.links.open{display:flex}.links a{display:block;padding:.8rem 0;border-bottom:1px solid #ffffff18}}
+.hero{background:radial-gradient(900px 500px at 80% 20%,var(--board2),var(--board));color:#e6f0ee;padding:8.5rem 0 5rem;margin-bottom:4rem;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(3.2rem,9vw,6.2rem);font-weight:800}
+.role{font:500 clamp(1.05rem,2.4vw,1.35rem) var(--head);color:var(--trace);margin:.8rem 0 1.2rem}
+.hero p{max-width:34rem;color:#b9cfca}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--amber);color:#1a1300}.btn.p:hover{transform:translateY(-2px);box-shadow:0 8px 24px #f2b01e55}
+.btn.g{border:1.5px solid #ffffff44}.btn.g:hover{border-color:var(--trace);color:var(--trace)}
+.board{width:100%;max-width:440px;justify-self:center}
+.tr{fill:none;stroke:var(--trace);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 3.2s .3s ease forwards}
+.tr.b{stroke:#3fd0b055;animation-delay:.9s}
+.pad{fill:var(--board);stroke:var(--amber);stroke-width:2.2}
+.chip{fill:#0a1f20;stroke:var(--trace);stroke-width:2}
+.pulse{fill:var(--amber);animation:glow 2.4s 3.4s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glow{50%{opacity:.25}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.board{max-width:300px;order:-1}.hero{padding-top:7rem}}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);margin-bottom:1rem}
+.ic .i{width:24px;height:24px}
+.card h3{font-size:1.2rem;margin-bottom:.35rem}
+.card p{color:var(--mute);font-size:.98rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about p{font-size:1.2rem;max-width:34rem}
+.facts{display:grid;gap:.8rem}
+.fact{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.fact .i{color:var(--accent)}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:1.5rem}}
+.tl{list-style:none;padding:0 0 0 1.8rem;border-left:2px dashed var(--line);display:grid;gap:1.4rem}
+.tl li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.5rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.8rem - 7px);top:1.7rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl li.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px #f2b01e33}
+.tl h3{font-size:1.15rem}
+.tl .yr{display:inline-block;font-weight:600;font-size:.85rem;color:var(--accent);margin-bottom:.3rem}
+.tl p{color:var(--mute);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.tag{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.95rem;transition:border-color .2s,color .2s}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+.tag .i{width:1.1em;height:1.1em;color:var(--accent)}
+.sub{font:700 1.15rem var(--head);margin:2.4rem 0 1rem}
+.contact{background:var(--board);color:#e6f0ee;border-radius:28px;padding:clamp(2rem,6vw,4rem);text-align:center}
+.contact h2{margin-bottom:.8rem}
+.contact p{color:#b9cfca;max-width:30rem;margin:0 auto 1.8rem}
+.contact .cta{justify-content:center;margin-top:0}
+footer{text-align:center;color:var(--mute);font-size:.92rem;padding:1rem 1rem calc(2.5rem + env(safe-area-inset-bottom,0px))}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}.tr{animation:none;stroke-dashoffset:0}.pulse{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="chipi" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></symbol>
+<symbol id="brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2-3 2M13 15h4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a7 7 0 0 1 4 6"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+</svg>
+
+<header>
+<div class="wrap"><nav>
+<a class="logo" href="#top"><b></b>Roja</a>
+<ul class="links" id="links">
+<li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#interests">Interests</a></li><li><a href="#activities">Activities</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<div class="tools">
+<button class="btn-i" id="theme" aria-label="Switch light or dark theme"><svg class="i"><use href="#moon"/></svg></button>
+<button class="btn-i" id="menu" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+</div>
+</nav></div>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<div>
+<h1>Roja</h1>
+<div class="role">Engineering student · Electronics and Communication</div>
+<p>I’m a second-year ECE student in Hassan, learning to build with circuits and code. Embedded systems, IoT and AI are where I want to grow.</p>
+<div class="cta">
+<a class="btn p" href="#contact"><svg class="i"><use href="#mail"/></svg>Get in touch</a>
+<a class="btn g" href="#skills"><svg class="i"><use href="#code"/></svg>See my skills</a>
+</div>
+</div>
+<svg class="board" viewBox="0 0 400 400" role="img" aria-label="Animated circuit board with a central chip">
+<path class="tr" d="M20 90H110V140H150"/><path class="tr" d="M20 200H150"/><path class="tr" d="M20 310H110V260H150"/>
+<path class="tr" d="M250 140H290V70H380"/><path class="tr" d="M250 200H380"/><path class="tr" d="M250 260H290V330H380"/>
+<path class="tr b" d="M200 120V50H320M200 280V350H110"/>
+<rect class="chip" x="150" y="120" width="100" height="160" rx="10"/>
+<text x="200" y="208" text-anchor="middle" fill="#3fd0b0" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="30">ECE</text>
+<circle class="pad" cx="20" cy="90" r="7"/><circle class="pad" cx="20" cy="200" r="7"/><circle class="pad" cx="20" cy="310" r="7"/>
+<circle class="pad" cx="380" cy="70" r="7"/><circle class="pad" cx="380" cy="200" r="7"/><circle class="pad" cx="380" cy="330" r="7"/>
+<circle class="pulse" cx="320" cy="50" r="5"/><circle class="pulse" cx="110" cy="350" r="5"/>
+</svg>
+</div>
+</div>
+
+<section id="about"><div class="wrap about">
+<div class="rv"><h2>About me</h2>
+<p>I’m a motivated engineering student looking for chances to build technical skills, gain hands-on experience and contribute to innovative projects. I enjoy learning new technologies and getting better at solving problems.</p></div>
+<div class="facts rv">
+<div class="fact"><svg class="i"><use href="#cap"/></svg>B.E. Electronics and Communication Engineering</div>
+<div class="fact"><svg class="i"><use href="#pin"/></svg>Hassan, Karnataka</div>
+<div class="fact"><svg class="i"><use href="#search"/></svg>Open to projects and first industry experience</div>
+</div></div></section>
+
+<section id="education"><div class="wrap">
+<h2 class="rv">Education</h2>
+<ol class="tl">
+<li class="now rv"><span class="yr">Now · 2nd year, 3rd semester</span><h3>B.E. Electronics and Communication Engineering</h3><p>Rajeev Institute of Technology, Hassan · Autonomous</p></li>
+<li class="rv"><span class="yr">Completed 2025</span><h3>Pre-University Course, Science</h3><p>Hoysaleshwara PU College, Arsikere</p></li>
+<li class="rv"><span class="yr">Completed 2023</span><h3>SSLC</h3><p>Shambulingeshwara High School, Gandasi</p></li>
+</ol></div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="rv">Technical skills</h2>
+<div class="grid g3">
+<div class="card rv"><div class="ic"><svg class="i"><use href="#term"/></svg></div><h3>C programming</h3><p>The base language for embedded work.</p></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#code"/></svg></div><h3>Python</h3><p>Scripting and problem solving.</p></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#globe"/></svg></div><h3>HTML and CSS</h3><p>The basics of building web pages.</p></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#chipi"/></svg></div><h3>Arduino</h3><p>Basics of microcontroller boards.</p></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#file"/></svg></div><h3>MS Office</h3><p>Documents, sheets and slides.</p></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#bulb"/></svg></div><h3>Problem solving</h3><p>Breaking problems into small steps.</p></div>
+</div>
+<h3 class="sub rv">Personal strengths</h3>
+<div class="tags rv">
+<span class="tag"><svg class="i"><use href="#bolt"/></svg>Quick learner</span>
+<span class="tag"><svg class="i"><use href="#users"/></svg>Teamwork</span>
+<span class="tag"><svg class="i"><use href="#shuffle"/></svg>Adaptability</span>
+<span class="tag"><svg class="i"><use href="#clock"/></svg>Time management</span>
+<span class="tag"><svg class="i"><use href="#smile"/></svg>Positive attitude</span>
+</div></div></section>
+
+<section id="interests"><div class="wrap">
+<h2 class="rv">Areas of interest</h2>
+<div class="grid g3">
+<div class="card rv"><div class="ic"><svg class="i"><use href="#chipi"/></svg></div><h3>Embedded systems</h3></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#wifi"/></svg></div><h3>Internet of Things</h3></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#radio"/></svg></div><h3>Electronics and communication</h3></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#brain"/></svg></div><h3>Artificial intelligence</h3></div>
+<div class="card rv"><div class="ic"><svg class="i"><use href="#term"/></svg></div><h3>Software development</h3></div>
+</div></div></section>
+
+<section id="activities"><div class="wrap">
+<h2 class="rv">Activities and initiatives</h2>
+<div class="tags rv">
+<span class="tag"><svg class="i"><use href="#mic"/></svg>Technical seminars and workshops</span>
+<span class="tag"><svg class="i"><use href="#file"/></svg>Project presentations</span>
+<span class="tag"><svg class="i"><use href="#users"/></svg>Team-based activities</span>
+<span class="tag"><svg class="i"><use href="#trophy"/></svg>Technical competitions and events</span>
+<span class="tag"><svg class="i"><use href="#search"/></svg>Exploring new technologies</span>
+<span class="tag"><svg class="i"><use href="#bulb"/></svg>Building innovative solutions</span>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<div class="contact rv">
+<h2>Let’s work together</h2>
+<p>I’m looking for projects and teams where I can learn by building. Send me a message or give me a call.</p>
+<div class="cta">
+<a class="btn p" href="mailto:roj68700@gmail.com"><svg class="i"><use href="#mail"/></svg>roj68700@gmail.com</a>
+<a class="btn g" href="tel:+916363214285"><svg class="i"><use href="#phone"/></svg>6363214285</a>
+</div></div></div></section>
+</main>
+<footer>© <span id="y">2026</span> Roja · Hassan, Karnataka</footer>
+
+<script>
+(function(){
+var links=document.getElementById('links'),menu=document.getElementById('menu');
+menu.addEventListener('click',function(){var o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+document.getElementById('theme').addEventListener('click',function(){
+var r=document.documentElement,d=r.getAttribute('data-theme');
+if(!d)d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+r.setAttribute('data-theme',d==='dark'?'light':'dark');
+});
+document.getElementById('y').textContent=new Date().getFullYear();
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(el){io.observe(el)});
+}else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
